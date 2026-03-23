@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Consulta de CEP</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-left: 10px;
+            background: #3b82f6;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .resultado {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Consulta de CEP</h1>
+
+    <input type="text" id="cep" placeholder="Digite o CEP">
+    <button onclick="buscarCEP()">Buscar</button>
+
+    <div class="resultado" id="resultado"></div>
+
+    <script>
+        async function buscarCEP() {
+            const cep = document.getElementById("cep").value;
+
+            const resposta = await fetch(`/api/cep?cep=${cep}`);
+            const dados = await resposta.json();
+
+            document.getElementById("resultado").innerHTML = `
+                <p><strong>Rua:</strong> ${dados.logradouro}</p>
+                <p><strong>Bairro:</strong> ${dados.bairro}</p>
+                <p><strong>Cidade:</strong> ${dados.localidade}</p>
+                <p><strong>Estado:</strong> ${dados.uf}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
